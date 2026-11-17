@@ -163,7 +163,7 @@ const STRINGS = {
     // back arrow is an SVG in the button (hub §2, "One button").
     'exit.arcade': 'Tilbake til arkaden',
     'exit.close': 'Lukk',
-    'exit.refused': 'Lukk fanen selv',
+    'exit.refused': 'Lukk vinduet selv',
     'update.ready': '⬆ NY VERSJON KLAR',
 
     // ---- title ----
@@ -404,7 +404,7 @@ const STRINGS = {
     'menu.langGroup': 'Language',
     'exit.arcade': 'Back to arcade',
     'exit.close': 'Close',
-    'exit.refused': 'Close this tab yourself',
+    'exit.refused': 'Close the window yourself',
     'update.ready': '⬆ UPDATE READY',
 
     'title.tagline': 'When the water arrives — will your dam hold?',

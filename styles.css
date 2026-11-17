@@ -200,7 +200,10 @@ textarea,
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: transparent;
+  /* --surface, translucent: over the title's dam art a bare rim let the beams
+     show through and the words went faint. Still not the raised fill PLAY and
+     SANDBOX wear, so it stays the quiet one. */
+  background: rgba(16, 34, 47, 0.78);
   border-color: var(--border-strong);
   color: var(--text-dim);
   box-shadow: none;

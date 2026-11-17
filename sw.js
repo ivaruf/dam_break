@@ -4,7 +4,7 @@
 // "UPDATE READY" button on the title screen (main.js sends SKIP_WAITING).
 // All paths RELATIVE so the app works from a GitHub Pages subpath.
 
-const VERSION = 'v2.16.0'; // an opening sting: a flood wave breaks a timber dam and the wordmark slams down where the title keeps it
+const VERSION = 'v2.16.1'; // the way out reads over the title's dam art, and a refused close asks for the window, not a tab
 const CACHE = `dambreak-${VERSION}`;
 
 const ASSETS = [
