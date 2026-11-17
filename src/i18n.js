@@ -180,7 +180,7 @@ const STRINGS = {
     'levels.level': (n) => `Nivå ${n}`,
     'levels.sandbox': 'Sandkasse',
     'levels.best': (cost) => `REKORD ${cost}`,
-    'levels.unlockHint': (n) => `Klar nivå ${n} for å åpne dette.`,
+    'levels.unlockHint': (n) => `Vinn nivå ${n} for å åpne dette.`,
     'levels.ariaLocked': ' — låst',
     'levels.ariaBest': (cost) => ` — rekord ${cost}`,
     'badge.sandbox': 'SANDKASSE',
@@ -231,7 +231,7 @@ const STRINGS = {
     'mat.concrete.name': 'Betong',
     'mat.concrete.blurb': 'Tåler enormt trykk. Sprekker hvis den blir dratt i. Veldig tung.',
     'mat.cable.name': 'Kabel',
-    'mat.cable.blurb': 'Kan bare dra. Lang og lett, tetter ingenting.',
+    'mat.cable.blurb': 'Tåler bare å bli dratt i. Lang og lett, tetter ingenting.',
 
     // ---- toasts + canvas ----
     'toast.held': 'DEMNINGEN HOLDT',
@@ -272,13 +272,13 @@ const STRINGS = {
       'Trykk et sted som lyser, så er bjelken bygd. To trykk, hver gang — vil du bygge videre, ' +
       'trykker du på leddet du nettopp laget. (Å dra gjør det samme i én bevegelse.) ' +
       'Mørkt betyr at bakken eller området er i veien; oransje betyr at du ikke har råd til å gå så langt. ' +
-      '⤢-knappen zoomer inn på byggeplassen.',
+      '⤢-knappen zoomer inn på byggeområdet.',
     'tut.1.title': 'Trekanter holder, firkanter faller sammen',
     'tut.1.text': 'Velg et materiale nedenfor (eller trykk 1–4). Hver bjelke koster lengden × prisen ' +
       'per meter. Stiv av muren med skråstag — en firkantet ramme bare velter.',
     'tut.2.title': 'Så slipper du vannet',
-    'tut.2.text': 'Trykk SLIPP VANNET når du er klar. Følg med på bjelkene: kald blå betyr at de blir ' +
-      'dratt i, varm oransje betyr at de blir klemt. Blinker de med sprekker, er de i ferd med å ryke.',
+    'tut.2.text': 'Trykk SLIPP VANNET når du er klar. Følg med på bjelkene: kaldt blått betyr at de blir ' +
+      'dratt i, varmt oransje betyr at de blir klemt. Blinker de med sprekker, er de i ferd med å ryke.',
 
     // ---- result ----
     'result.held': 'DEMNINGEN HOLDT',
@@ -389,7 +389,7 @@ const STRINGS = {
     'lvl.staircase.name': 'Trappa',
     'lvl.staircase.sub': 'Dalen går ned i trinn mot en port. Demm den opp nederst.',
     'lvl.staircase.hint0': 'Trinnene er ikke byggeplassen — de er bunnen av magasinet. Porten nederst er der du bygger.',
-    'lvl.staircase.hint1': 'Sju meter vann. Smale felt tåler det; brede ligger på grensen og gir etter litt etter litt.',
+    'lvl.staircase.hint1': 'Sju meter vann. Smale felt tåler det; brede ligger på grensen og gir sakte etter.',
     'lvl.highwater.name': 'Høyvann',
     'lvl.highwater.sub': 'Dalen fylles i ett minutt. Hold vannet i nitti sekunder.',
     'lvl.highwater.hint0': 'Brede felt tar mer vann og ligger nærmere grensen. På dette dypet betyr margin flere pilarer.',

@@ -442,6 +442,14 @@ export function init() {
   wireSound();
   wireLang();
 
+  // A solo run does not carry on unseen: a hidden tab brings the level back
+  // paused, on the in-play menu, exactly as Escape would leave it.
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !current && inLevel()) openPause();
+    });
+  }
+
   el('btn-tut-skip').addEventListener('click', () => { markTutSeen(); hideTutorial(); });
   el('btn-tut-next').addEventListener('click', () => { tutStep++; renderTutorial(); });
 

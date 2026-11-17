@@ -113,13 +113,18 @@ export function initInput(canvas, camera) {
     // step back" from anywhere, a focused volume fader included.
     const field = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
     if (field && e.key !== 'Escape') return;
+    // Space on a focused button is that button's own press (as in maxgear):
+    // swallowing it here made every menu mouse-only for a keyboard player.
+    if (e.key === ' ' && t && t.tagName === 'BUTTON') return;
     // Escape's default is swallowed as well as Space's: game.js gives it a
     // meaning on every screen, and the press must do that one thing only.
     if (e.key === ' ' || e.key === 'Escape') e.preventDefault();
     // A held Escape auto-repeats, and each repeat is one more step back: two
     // would open the pause menu and shut it again, three would walk from a
-    // panel clean out of the game. One press, one step.
-    if (e.key === 'Escape' && e.repeat) return;
+    // panel clean out of the game. One press, one step. The same for Space,
+    // which would toggle the flood ~30 times a second, and R, which would
+    // restart on every repeat.
+    if (e.repeat && (e.key === 'Escape' || e.key === ' ' || e.key === 'r' || e.key === 'R')) return;
     emit('input:key', { key: e.key, code: e.code });
   });
 }

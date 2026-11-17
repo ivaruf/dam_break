@@ -4,7 +4,7 @@
 // "UPDATE READY" button on the title screen (main.js sends SKIP_WAITING).
 // All paths RELATIVE so the app works from a GitHub Pages subpath.
 
-const VERSION = 'v2.16.1'; // the way out reads over the title's dam art, and a refused close asks for the window, not a tab
+const VERSION = 'v2.16.2'; // one throw no longer stops the loop; a bad save cannot block Play; held Space and R act once; Space presses a focused button; a hidden tab pauses the level; reduced motion stills the shake
 const CACHE = `dambreak-${VERSION}`;
 
 const ASSETS = [

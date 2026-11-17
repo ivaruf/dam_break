@@ -10,11 +10,20 @@ function storage() {
 }
 
 function load() {
+  const fresh = { unlocked: 1, best: {}, prefs: { showHints: true } };
   try {
     const raw = storage() && storage().getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    const s = raw ? JSON.parse(raw) : null;
+    // Anything on the origin may have written this key. A null, or a save
+    // without `best`, made Play do nothing, so each field falls back to its
+    // default on its own and whatever progress is sound survives.
+    if (s && typeof s === 'object' && !Array.isArray(s)) {
+      if (!Number.isFinite(s.unlocked)) s.unlocked = fresh.unlocked;
+      if (!s.best || typeof s.best !== 'object') s.best = fresh.best;
+      return s;
+    }
   } catch { /* corrupted or unavailable: start fresh */ }
-  return { unlocked: 1, best: {}, prefs: { showHints: true } };
+  return fresh;
 }
 
 export const save = load();

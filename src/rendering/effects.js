@@ -182,8 +182,12 @@ let shakePhase = 0;
 const SHAKE_FREQ_X = 46;
 const SHAKE_FREQ_Y = 33;
 
+// Someone who has asked for less motion gets no shake. Every jolt, the title
+// scene's included, comes through addShake().
+const reducedMotion = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+
 function addShake(amount) {
-  if (!(amount > 0)) return;
+  if (!(amount > 0) || (reducedMotion && reducedMotion.matches)) return;
   shakeAmp = Math.min(CONFIG.render.shakeMax, shakeAmp + amount);
 }
 

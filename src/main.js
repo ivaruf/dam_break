@@ -25,10 +25,11 @@ game.boot(canvas);
 audio.init();
 
 function loop(now) {
+  // Asked for first, so one throw costs a frame rather than the game for good.
+  requestAnimationFrame(loop);
   resize();
   game.frame(now);
   audio.frame();
-  requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
