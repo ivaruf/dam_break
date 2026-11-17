@@ -9,6 +9,16 @@
 
 import { emit } from './events.js';
 
+// :focus-visible is what the browser shows a ring for: reached by keyboard.
+// An engine without it throws on the selector, and keeps the game's Space.
+function keyboardFocused(el) {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return false;
+  }
+}
+
 export function initInput(canvas, camera) {
   const pointers = new Map(); // pointerId -> {px, py, button}
   let gesture = null;         // 'single' | 'pinch' | 'midpan'
@@ -113,9 +123,11 @@ export function initInput(canvas, camera) {
     // step back" from anywhere, a focused volume fader included.
     const field = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT');
     if (field && e.key !== 'Escape') return;
-    // Space on a focused button is that button's own press (as in maxgear):
-    // swallowing it here made every menu mouse-only for a keyboard player.
-    if (e.key === ' ' && t && t.tagName === 'BUTTON') return;
+    // Space on a button the keyboard focused is that button's own press (as in
+    // maxgear): swallowing it made every menu mouse-only for a keyboard player.
+    // A button only clicked with the mouse keeps focus too, but not
+    // :focus-visible, and there Space still lets the flood go.
+    if (e.key === ' ' && t && t.tagName === 'BUTTON' && keyboardFocused(t)) return;
     // Escape's default is swallowed as well as Space's: game.js gives it a
     // meaning on every screen, and the press must do that one thing only.
     if (e.key === ' ' || e.key === 'Escape') e.preventDefault();
