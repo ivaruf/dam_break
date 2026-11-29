@@ -1261,6 +1261,10 @@ textarea,
   .tut-card { padding: 10px 12px; }
   .tut-foot { margin-top: 8px; }
   .screen { gap: 8px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  /* The title's own lift (20px under the clamp above) outranks that, and with
+     the way out shown — installed, or in the arcade — a 698 x 322 phone ran
+     the title 11px past the screen (2026-11-29). */
+  #screen-title { gap: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
   .end-card { padding: 12px 16px; }
   .end-stats { margin: 7px 0; padding-top: 7px; gap: 4px 14px; }
   #result-heading { font-size: clamp(18px, 4.4vw, 22px); }
