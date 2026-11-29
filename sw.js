@@ -4,7 +4,7 @@
 // "UPDATE READY" button on the title screen (main.js sends SKIP_WAITING).
 // All paths RELATIVE so the app works from a GitHub Pages subpath.
 
-const VERSION = 'v2.16.4'; // sideways with the way out shown, the title no longer runs 11px past the screen
+const VERSION = 'v2.16.5'; // a new version is taken on open, not on the visit after (arcade/update-on-open.js)
 const CACHE = `dambreak-${VERSION}`;
 
 const ASSETS = [

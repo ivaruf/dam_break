@@ -34,6 +34,8 @@
      ours. Classic and deferred on purpose, so /arcade/ being unreachable
      costs the quit button rather than the whole page. -->
 <script src="../arcade/exit.js" defer></script>
+<!-- A new version is taken on open, not on the visit after (arcade/update-on-open.js). -->
+<script src="../arcade/update-on-open.js" defer data-handled="optional"></script>
 <!-- Selection and the long-press callout, cancelled outside a text field.
      Classic and self-contained for the same reason exit.js is: nothing in
      the module graph can take it down, and it can take nothing down. -->
